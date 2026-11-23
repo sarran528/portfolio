@@ -1,86 +1,16 @@
-# 3D Portfolio Website
+# React + Vite
 
-<div align="center">
-    <a href="https://sarran528.github.io/portfolio/">
-        <img src="src/assets/illu.webp" alt="3D Portfolio Logo" width="244" height="235">
-    </a>
-</div>
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-<p align="center">
-    <b>Explore an interactive 3D world that showcases my projects, skills, and experience. Built with Three.js and React.js.</b>
-</p>
+Currently, two official plugins are available:
 
-<p align="center">
-    <a href="https://sarran528.github.io/portfolio/"><strong>🚀 View Live Demo</strong></a>
-</p>
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## 🛠 About The Project
+## React Compiler
 
-This 3D Portfolio Website provides an immersive experience, allowing visitors to navigate and explore projects dynamically. It leverages Three.js and React Three Fiber to bring a unique and engaging portfolio to life.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-### ✨ Features
+## Expanding the ESLint configuration
 
-- **🚗 3D Navigation Experience** - Drive a car through a virtual space to explore portfolio sections.
-- **📱 Responsive Design** - Built with TailwindCSS for seamless adaptability across devices.
-- **💡 Smooth Animations** - Implemented with Framer Motion for polished transitions and effects.
-- **🚀 Optimized Performance** - Uses efficient rendering techniques for a smooth user experience.
-
-## 🏗 Tech Stack
-
-- **Three.js** - A JavaScript library for rendering 3D graphics.
-- **React Three Fiber** - A React renderer for Three.js.
-- **TailwindCSS** - A utility-first CSS framework.
-- **React.js** - A JavaScript library for building user interfaces.
-- **Vite** - A fast development build tool.
-- **Blender** - A 3D creation suite used for modeling assets.
-
-## 🚀 Getting Started
-
-Follow these steps to set up the project locally:
-
-### ✅ Prerequisites
-
-Ensure you have Node.js and npm installed.
-```sh
-npm install npm@latest -g
-```
-
-### 🔧 Installation
-
-1. Clone the repository:
-```sh
-git clone https://github.com/Usernameunavailable0/3d-portfolio.git
-```
-2. Navigate to the project directory:
-```sh
-cd 3d-portfolio
-```
-3. Install dependencies:
-```sh
-npm install
-```
-4. Start the development server:
-```sh
-npm start
-```
-
-## 🤝 Contributing
-
-Contributions are welcome! If you have suggestions or improvements:
-
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 🐜 License
-
-Distributed under the **MIT License**. See `LICENSE` for more information.
-
----
-### 💌 Contact
-
-If you have any questions or feedback, feel free to reach out:
-- **Email**: [sarran528@gmail.com](mailto:sarran528@gmail.com)
-- **GitHub**: [Usernameunavailable0](https://github.com/Usernameunavailable0)
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
