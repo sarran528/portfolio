@@ -64,8 +64,7 @@ export default function Email() {
         aria-hidden={phase !== "form"}
       >
         <header className="contact-head">
-          <h2>Send a message</h2>
-          <p>Tell me about what you need.</p>
+          <h2>Connect with me.</h2>
         </header>
 
         <div className="contact-row">

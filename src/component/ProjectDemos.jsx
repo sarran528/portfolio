@@ -10,6 +10,7 @@ export default function ProjectDemos() {
                     playsInline
                     preload="metadata"
                 />
+                <p className="demo-caption">Press play to watch this demo</p>
             </div>
         </div>
     )
