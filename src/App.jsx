@@ -1,5 +1,5 @@
 import Navbar from "./component/navbar"
-import Hero from "./component/Hero"
+import Hero from "./component/hero"
 import About from "./component/about"
 import Work from "./component/work"
 import Project from "./component/project"
