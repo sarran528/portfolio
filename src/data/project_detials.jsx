@@ -1,6 +1,12 @@
-// Same placeholder photo reused everywhere for now (duplicated on purpose).
-const IMG =
-  "https://images.unsplash.com/photo-1793651325466-f2d5d0c2f248?q=80&w=630&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+import sgVid1 from "../assets/projects/study_group/Screen Recording 2025-11-17 235154.mp4"
+import lmVid from "../assets/projects/learn_mate/Screen Recording 2026-12-06 214931.mp4"
+import d3Vid1 from "../assets/projects/3d potfolio/Screen Recording 2025-06-12 193339.mp4"
+import lvVid from "../assets/projects/low_vision/WhatsApp Video 2026-11-03 at 1.45.13 PM.mp4"
+import skImg1 from "../assets/projects/skill os/Review 3.png"
+import skImg2 from "../assets/projects/skill os/Review 3 (1).png"
+import skImg3 from "../assets/projects/skill os/Review 3 (2).png"
+import skImg4 from "../assets/projects/skill os/Screenshot 2026-04-28 232530.png"
+import wavlyVid1 from "../assets/projects/wavly/Screen Recording 2025-07-11 190606.mp4"
 
 // Live links point to real docs pages so there is something to test.
 const projectData = [
@@ -14,7 +20,7 @@ const projectData = [
     githubLink: null,
     liveLink: "https://study-group-frontend-delta.vercel.app/",
     screenshots: [],
-    screenRecording: null,
+    screenRecording: sgVid1,
     dateStarted: "2025-08-01"
   },
   {
@@ -31,8 +37,8 @@ const projectData = [
     githubLink: null,
     liveLink: "https://learn-mate-five.vercel.app/",
     screenshots: [],
-    screenRecording: null,
-    dateStarted: "2026-01-01"
+    screenRecording: lmVid,
+    dateStarted: "2025-11-01"
   },
   {
     projectId: "project-003",
@@ -47,9 +53,9 @@ const projectData = [
     isLive: false,
     githubLink: null,
     liveLink: null,
-    screenshots: [],
+    screenshots: [ "https://images.unsplash.com/photo-1793651325466-f2d5d0c2f248?q=80&w=630&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"],
     screenRecording: null,
-    dateStarted: "2026-02-01"
+    dateStarted: "2025-09-01"
   },
   {
     projectId: "project-004",
@@ -59,16 +65,14 @@ const projectData = [
     techStack: [
       "Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui",
       "Radix UI", "Prisma", "tRPC", "TanStack Query", "Inngest",
-      "E2B Code Interpreter", "React Hook Form", "Zod", "Recharts",
-      "Lucide React", "SuperJSON", "Sonner", "Vaul", "cmdk",
-      "date-fns", "Embla Carousel", "next-themes", "ESLint", "Turbopack"
+      "E2B Code Interpreter", "React Hook Form", "Zod", "Recharts"
     ],
     isLive: false,
     githubLink: null,
     liveLink: null,
     screenshots: [],
-    screenRecording: null,
-    dateStarted: "2026-03-01"
+    screenRecording: wavlyVid1,
+    dateStarted: "2025-06-01"
   },
   {
     projectId: "project-005",
@@ -78,39 +82,31 @@ const projectData = [
     techStack: [
       "React Native", "Expo", "Expo Router", "TypeScript", "React",
       "React Navigation", "Tesseract.js", "Expo Speech",
-      "Expo Image Manipulator", "Expo Haptics",
-      "React Native Reanimated", "React Native Gesture Handler",
-      "React Native PDF", "React Native WebView", "AsyncStorage",
-      "React Native Web", "Jest", "Babel"
+      "Expo Image Manipulator", "Expo Haptics"
     ],
     isLive: false,
     githubLink: null,
     liveLink: null,
     screenshots: [],
-    screenRecording: null,
-    dateStarted: "2026-04-01"
+    screenRecording: lvVid,
+    dateStarted: "2025-04-01"
   },
   {
     projectId: "project-006",
     projectName: "Skill OS",
     description:
-      "An adaptive skill-learning platform that evaluates learning capabilities through gamified assessments and generates personalized learning roadmaps and strategies. Combines assessment scores, skill profiling and structured learning plans to help users approach new skills more effectively.",
+      "An adaptive skill learning platform that evaluates learning capabilities . Combines assessment scores, skill profiling and structured learning plans to help users approach new skills more effectively.",
     techStack: [
-      "Python", "FastAPI", "Uvicorn", "SQLAlchemy", "Alembic",
-      "asyncpg", "PostgreSQL", "pgvector", "Celery", "Redis",
-      "OpenAI SDK", "Anthropic SDK", "Pydantic", "python-jose",
-      "Passlib", "bcrypt", "SlowAPI", "Prometheus Client", "NumPy",
-      "BeautifulSoup4", "lxml", "python-docx", "HTTPX", "React",
-      "TypeScript", "Vite", "Tailwind CSS", "Zustand",
-      "TanStack Query", "React Router", "Prisma", "Supabase",
-      "React Hook Form", "Zod", "Axios", "Lucide React", "Playwright"
+      "Python", "FastAPI", "Uvicorn", "SQLAlchemy","PostgreSQL", "python-docx", "HTTPX", "React",
+      "TypeScript", "Vite", "Tailwind CSS",
+      "TanStack Query", "React Router", "Prisma", "Supabase", "Zod", "Axios", "Lucide React", "Playwright"
     ],
     isLive: false,
     githubLink: null,
     liveLink: null,
-    screenshots: [],
+    screenshots: [skImg1, skImg2, skImg3, skImg4],
     screenRecording: null,
-    dateStarted: "2026-05-01"
+    dateStarted: "2026-01-01"
   },
   {
     projectId: "project-007",
@@ -127,19 +123,19 @@ const projectData = [
     githubLink: null,
     liveLink: null,
     screenshots: [],
-    screenRecording: null,
-    dateStarted: "2026-06-01"
+    screenRecording: d3Vid1,
+    dateStarted: "2025-06-01"
   },
   {
     projectId: "project-008",
     projectName: "Quick Gig",
     description:
-      "A gig-worker-focused application developed for a district-level hackathon. The project earned a hackathon prize, with recognition as a runner-up.",
-    techStack: [],
+      "A gig-worker-focused application developed for a district-level hackathon, earning an Honorable Mention and contributing to the team's 1st Runner-Up award.",
+      techStack: [],
     isLive: false,
     githubLink: null,
     liveLink: null,
-    screenshots: [],
+    screenshots: [ "https://images.unsplash.com/photo-1793651325466-f2d5d0c2f248?q=80&w=630&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"],
     screenRecording: null,
     dateStarted: null
   }

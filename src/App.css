@@ -107,8 +107,22 @@ section {
   padding: 20px;
 }
 
+.hero-container {
+  position:relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 2vh, 20px);
+}
+
 .hero-container img {
-  width: 40em;
+  display: block;
+  width: 5em;
+  max-width: min(70vw, 45vh);
+  aspect-ratio: 1;
+  object-fit: contain;
+  position:absolute;
+  left:100%;
 }
 
 .hero-container h1 {
@@ -199,6 +213,32 @@ section {
   box-shadow: 0 2px 4px rgba(45, 25, 8, 0.4);
 }
 
+@media (hover: hover) {
+  .board-items .pinned,
+  .board-items .award-stack {
+    transition: transform 0.18s ease;
+  }
+
+  .board-items .pinned:hover,
+  .board-items .pinned:focus-within {
+    z-index: 30;
+    transform: rotate(var(--tilt, 0deg)) scale(1.05);
+  }
+
+  .board-items .award-stack:hover,
+  .board-items .award-stack:focus-visible {
+    z-index: 30;
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-items .pinned,
+  .board-items .award-stack {
+    transition: none;
+  }
+}
+
 .board-polaroid,
 .board-github,
 .tools-column,
@@ -237,8 +277,206 @@ section {
 
 .github-sheet {
   display: flex;
+  height: 100%;
   min-height: 0;
   flex-direction: column;
+}
+
+.sheet.github-sheet {
+  padding: 12px 14px;
+  overflow: hidden;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  background: #0d1117;
+  color: #e6edf3;
+}
+
+.github-body {
+  display: flex;
+  flex: 1;
+  gap: 16px;
+  width: 100%;
+  min-height: 0;
+}
+
+.github-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.github-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.github-head-title {
+  min-width: 0;
+  margin: 0;
+  color: #e6edf3;
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: clamp(14px, 1.3vw, 16px);
+  font-weight: 400;
+}
+
+.github-settings {
+  flex: 0 0 auto;
+  color: #8b949e;
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.github-calendar-wrap {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.github-calendar-wrap .react-activity-calendar {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.github-calendar-wrap .react-activity-calendar__scroll-container {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.github-calendar-wrap .react-activity-calendar__scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.github-calendar-wrap svg {
+  display: block;
+  width: auto !important;
+  max-width: none;
+  height: auto !important;
+}
+
+.github-calendar-wrap text {
+  fill: #8b949e;
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.github-footer {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #8b949e;
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 12px;
+}
+
+.github-learn {
+  color: #8b949e;
+  text-decoration: none;
+}
+
+.github-learn:hover {
+  color: #58a6ff;
+  text-decoration: underline;
+}
+
+.github-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.github-legend-boxes {
+  display: inline-flex;
+  gap: 3px;
+  margin: 0 2px;
+}
+
+.github-legend-boxes i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.github-legend-boxes i:nth-child(1) { background: #161b22; }
+.github-legend-boxes i:nth-child(2) { background: #0e4429; }
+.github-legend-boxes i:nth-child(3) { background: #006d32; }
+.github-legend-boxes i:nth-child(4) { background: #26a641; }
+.github-legend-boxes i:nth-child(5) { background: #39d353; }
+
+.github-years {
+  display: flex;
+  flex: 0 0 90px;
+  flex-direction: column;
+  align-items: stretch;
+  align-self: flex-start;
+  gap: 4px;
+}
+
+.github-year-pill {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #8b949e;
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.github-year-pill:hover {
+  background: #21262d;
+  color: #e6edf3;
+}
+
+.github-year-pill.is-active,
+.github-year-pill.is-active:hover {
+  background: #1f6feb;
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .github-body {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .github-main,
+  .github-calendar-wrap {
+    flex: 0 0 auto;
+  }
+
+  .github-settings {
+    display: none;
+  }
+
+  .github-years {
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-self: stretch;
+    justify-content: center;
+  }
+
+  .github-year-pill {
+    padding: 6px 12px;
+    text-align: center;
+  }
 }
 
 .github-status {
@@ -405,6 +643,40 @@ section {
   aspect-ratio: 1;
   object-fit: contain;
 }
+
+.profile-collage {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.profile-collage:focus-visible {
+  outline: 3px solid #1f6feb;
+  outline-offset: 3px;
+}
+
+.profile-sticker {
+  position: absolute;
+  display: block;
+  width: 56%;
+  height: 62%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 8px rgba(45, 25, 8, 0.3));
+}
+
+.profile-sticker.ps-1 { top: 0; left: 0; z-index: 1; transform: rotate(-7deg); }
+.profile-sticker.ps-2 { top: 0; right: 3%; z-index: 2; transform: rotate(5deg); }
+.profile-sticker.ps-3 { bottom: 1%; left: 1%; z-index: 2; transform: rotate(4deg); }
+.profile-sticker.ps-4 { right: 2%; bottom: 4%; z-index: 3; transform: rotate(-5deg); }
 
 .polaroid-card {
   display: flex;
@@ -715,6 +987,132 @@ section {
   background: #ffffff;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.journey-modal-content {
+  width: min(686px, 100%);
+  gap: 20px;
+  /* padding: 28px 32px 32px; */
+}
+
+.journey-modal .award-track-label {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-align: left;
+}
+
+.journey-modal .award-modal-header h2 {
+  margin-top: 4px;
+  font-size: 32px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.journey-role {
+  margin: 2px 0 0;
+  color: #52525b;
+  font-size: 15px;
+}
+
+.journey-role span {
+  margin: 0 5px;
+  color: #84cc16;
+  font-weight: 700;
+}
+
+.journey-intro {
+  margin: -4px 0 0;
+  color: #52525b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.journey-span {
+  margin: 0;
+  color: #2563eb;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+}
+
+.journey-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey-milestone {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 16px;
+  min-width: 0;
+}
+
+.journey-milestone:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  bottom: -12px;
+  left: 19px;
+  width: 2px;
+  background: #93c5fd;
+}
+
+.journey-period {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  border: 1px solid #2563eb;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #2563eb;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+}
+
+.journey-milestone:last-child .journey-period {
+  border-color: #84cc16;
+  color: #3f6212;
+}
+
+.journey-stage {
+  min-width: 0;
+  padding: 14px 16px 12px;
+  border: 1px solid #e4e4e7;
+  border-radius: 14px;
+  background: #fafafa;
+  text-align: left;
+}
+
+.journey-stage h3 {
+  margin: 0 0 8px;
+  color: #18181b;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.journey-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.journey-skills span {
+  padding: 3px 11px;
+  border: 1px solid #d9f99d;
+  border-radius: 999px;
+  background: #ecfccb;
+  color: #3f6212;
+  font-size: 12px;
+  line-height: 1.2;
 }
 
 .award-modal-header {
@@ -1286,6 +1684,19 @@ section {
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
+.eid-bg-logo {
+  position: absolute;
+  top: 20%;
+  left: 13em;
+  z-index: 0;
+  width: 20em;
+  height: 20em;
+  object-fit: contain;
+  opacity: 0.12;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
 /* lime blob, top right */
 .eid-lime {
   position: absolute;
@@ -1680,10 +2091,10 @@ section {
   text-transform: uppercase;
 }
 
-/* grid view: folder tiles, two per row */
+/* grid view: folder tiles, three per row */
 .folder-grid.grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-content: start;
   gap: 12px;
 }
@@ -2853,7 +3264,49 @@ section {
   }
 
   .board-github {
-    height: 210px;
+    height: auto;
+    min-height: 0;
+  }
+
+  .sheet.github-sheet {
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .github-body {
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    height: auto;
+    min-height: 0;
+  }
+
+  .github-main {
+    flex: 0 0 auto;
+    min-height: 0;
+  }
+
+  .github-calendar-wrap {
+    display: flex;
+    flex: 0 0 auto;
+    min-height: 0;
+  }
+
+  .github-years {
+    flex: none;
+    flex-direction: row;
+    align-self: auto;
+    order: 2;
+  }
+
+  .github-head-title {
+    font-size: 14px;
+  }
+
+  .github-settings {
+    display: none;
   }
 
   .tools-column {
@@ -2895,7 +3348,8 @@ section {
   }
 
   .folder-grid.grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .folder-shape {

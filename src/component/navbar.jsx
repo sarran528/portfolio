@@ -1,11 +1,11 @@
 import { useActiveSection } from "../hooks/useActiveSection"
-import { UserRound, Sparkles, Briefcase, FolderClosed, Mail } from "lucide-react"
+import { UserRound, Trophy, Briefcase, FolderClosed, Mail } from "lucide-react"
 
 import "../App.css"
 
 const sections = [
     { name: "hero", label: "Home", Icon: UserRound },
-    { name: "about", label: "About", Icon: Sparkles },
+    { name: "about", label: "About", Icon: Trophy },
     { name: "work", label: "Work", Icon: Briefcase },
     { name: "projects", label: "Projects", Icon: FolderClosed },
     { name: "contact", label: "Contact", Icon: Mail },

@@ -10,14 +10,15 @@ const OWNER = { name: "Sarran M.", photo: MeIcon }
 
 // "November 2025" -> "Nov 2025"
 const shortDate = value => {
+    if (!value) return ""
     const [month, year] = value.split(" ")
-    return `${month.slice(0, 3)} ${year}`
+    return `${month ? month.slice(0, 3) : ""} ${year || ""}`.trim()
 }
 
 // the month+year span a role covers, e.g. "Nov 2025 – Jul 2026"
 const workPeriod = work => {
-    const end = work.isCurrentlyWorking ? "Present" : shortDate(work.endDate)
-    return `${shortDate(work.startDate)} – ${end}`
+    const end = work.is_currently_working ? "Present" : shortDate(work.end_date)
+    return `${shortDate(work.start_date)} – ${end}`
 }
 
 // ---- Physics tuning: change these to adjust the feel ----------------------
@@ -336,7 +337,7 @@ export default function Work() {
                                 <ArrowLeft size={18} />
                             </button>
                             <div className="work-nav-label">
-                                <span className="work-nav-name">{selectedWork.companyName}</span>
+                                <span className="work-nav-name">{selectedWork.company_name}</span>
                                 <span className="work-nav-year">{workPeriod(selectedWork)}</span>
                             </div>
                             <button
@@ -363,13 +364,13 @@ export default function Work() {
                                     employee={{
                                         name: OWNER.name,
                                         role: selectedWork.role,
-                                        startDate: selectedWork.startDate,
-                                        endDate: selectedWork.isCurrentlyWorking ? "Present" : selectedWork.endDate,
+                                        startDate: selectedWork.start_date,
+                                        endDate: selectedWork.is_currently_working ? "Present" : selectedWork.end_date,
                                         photo: OWNER.photo,
                                     }}
                                     company={{
-                                        name: selectedWork.companyName,
-                                        logo: selectedWork.logoUrl,
+                                        name: selectedWork.company_name,
+                                        logo: selectedWork.logo_url,
                                     }}
                                     orientation="landscape"
                                 />
@@ -379,10 +380,10 @@ export default function Work() {
 
                     <div className="work-details">
                         <header className="work-head">
-                            <h2 className="work-company">{selectedWork.companyName}</h2>
+                            <h2 className="work-company">{selectedWork.company_name}</h2>
                             <p className="work-role">{selectedWork.role}</p>
                             <p className="work-dates">
-                                {selectedWork.startDate} - {selectedWork.isCurrentlyWorking ? "Present" : selectedWork.endDate}
+                                {selectedWork.start_date} - {selectedWork.is_currently_working ? "Present" : selectedWork.end_date}
                             </p>
                         </header>
 
@@ -399,7 +400,7 @@ export default function Work() {
                             <h3 className="work-section-title">Highlights</h3>
                             <ul className="job-accomplishments">
                                 {selectedWork.accomplishments.map((item, index) => (
-                                    <li key={index}>{item.work}</li>
+                                    <li key={index}>{item.text}</li>
                                 ))}
                             </ul>
                         </div>

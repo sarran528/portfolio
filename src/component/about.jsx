@@ -1,26 +1,24 @@
-import { useState } from "react"
-import { GitHubCalendar } from "react-github-calendar"
-import { FiCamera, FiExternalLink } from "react-icons/fi"
+import { useState, useEffect } from "react"
+import { ActivityCalendar } from "react-activity-calendar"
+import { FiExternalLink } from "react-icons/fi"
 import { FaLinkedinIn } from "react-icons/fa6"
 import { SiGithub, SiInstagram, SiX } from "react-icons/si"
 
 import awards1 from "../assets/awards1.png"
 import awards2 from "../assets/awards2.png"
-import sarranSticker from "../assets/sarranSticker.png"
+import profile1 from "../assets/profile/Gemini_Generated_Image_2cxjqy2cxjqy2cxj.png"
+import profile2 from "../assets/profile/Gemini_Generated_Image_5d0gez5d0gez5d0g.png"
+import profile3 from "../assets/profile/Gemini_Generated_Image_7eq0kk7eq0kk7eq0.png"
+import profile4 from "../assets/profile/Gemini_Generated_Image_9p3p7q9p3p7q9p3p.png"
 import ProjectDemos from "./ProjectDemos"
 
 const GITHUB_USER = "sarran528"
-const LANGUAGE_CARD_URL = `https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=${GITHUB_USER}&theme=nord_dark`
 const AWARDS_DRIVE_URL = "https://drive.google.com/drive/folders/17vMoarr0b8B3VISXwrqlzlm07fcA-VL0?usp=sharing"
-const YEAR = new Date().getFullYear()
-const TODAY = new Date()
-const THREE_MONTHS_AGO = new Date(TODAY)
-THREE_MONTHS_AGO.setMonth(THREE_MONTHS_AGO.getMonth() - 3)
-
-const keepRecentMonths = days => days.filter(day => {
-    const date = new Date(`${day.date}T00:00:00`)
-    return date >= THREE_MONTHS_AGO && date <= TODAY
-})
+const CURRENT_YEAR = 2026
+const GH_YEARS = [CURRENT_YEAR, CURRENT_YEAR - 1]
+const DEFAULT_YEAR = CURRENT_YEAR - 1
+const GH_THEME = { dark: ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"] }
+const GH_MARGIN = 3
 
 const STACK_NOTES = [
     {
@@ -41,9 +39,7 @@ const STACK_NOTES = [
     },
 ]
 
-const SNAPSHOTS = [
-    { src: sarranSticker, caption: "Sarran M" },
-]
+const PROFILE_STICKERS = [profile1, profile2, profile3, profile4]
 
 const SOCIALS = [
     {
@@ -91,43 +87,116 @@ const SOCIALS = [
 function Pinned({ children, className = "", tilt = 0, pin }) {
     return (
         <div className={`pinned ${className}`} style={{ "--tilt": `${tilt}deg`, "--pin-color": pin }}>
-            <span className="pin" />
+            {pin && <span className="pin" />}
             {children}
         </div>
     )
 }
 
 function GithubNote() {
+    const [selectedYear, setSelectedYear] = useState(DEFAULT_YEAR)
+    const [result, setResult] = useState(null)
+    const range = selectedYear === CURRENT_YEAR ? "last" : selectedYear
+    const current = result?.range === range ? result : null
+
+    useEffect(() => {
+        const controller = new AbortController()
+        fetch(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USER}?y=${range}`, {
+            signal: controller.signal,
+        })
+            .then(async response => {
+                if (!response.ok) {
+                    throw new Error(`GitHub contribution request failed (${response.status})`)
+                }
+                const data = await response.json()
+                if (!Array.isArray(data.contributions)) {
+                    throw new Error("GitHub contribution data was not returned")
+                }
+                const total = data.contributions.reduce((sum, day) => {
+                    if (typeof day.count !== "number" || !Number.isFinite(day.count) || day.count < 0) {
+                        throw new Error("GitHub contribution data contained an invalid count")
+                    }
+                    return sum + day.count
+                }, 0)
+                setResult({ range, data: data.contributions, total })
+            })
+            .catch(error => {
+                if (error.name !== "AbortError") {
+                    console.error("Failed to load GitHub contributions:", error)
+                    setResult({ range, error: true })
+                }
+            })
+        return () => controller.abort()
+    }, [range])
+
     return (
-        <Pinned className="board-github" tilt={-1} pin="#7e22ce">
+        <Pinned className="board-github" tilt={-1} pin="#84cc16">
             <div className="sheet github-sheet">
-                <div className="github-status">
-                    <span className="status-identity">
-                        <span className="status-dot" />
-                        Active
-                    </span>
-                    <span className="status-meta">Last 3 months · {YEAR}</span>
-                </div>
-                <div className="github-visuals">
-                    <div className="calendar-panel">
-                        <div className="gh-calendar">
-                            <GitHubCalendar
-                                username={GITHUB_USER}
-                                year={YEAR}
-                                colorScheme="light"
-                                transformData={keepRecentMonths}
-                                theme={{ light: ["#eef2ff", "#86efac", "#4ade80", "#22c55e", "#15803d"] }}
-                                blockSize={16}
-                                blockMargin={4}
-                                blockRadius={2}
-                                fontSize={11}
-                                showWeekdayLabels={false}
-                                labels={{ totalCount: "{{count}} contributions in the last 3 months" }}
-                            />
+                <div className="github-body">
+                    <div className="github-main">
+                        <div className="github-head">
+                            <h3 className="github-head-title">
+                                {current?.error
+                                    ? "Contributions unavailable"
+                                    : !current
+                                        ? "Loading contributions…"
+                                        : `${current.total.toLocaleString()} contributions ${range === "last" ? "in the last year" : `in ${selectedYear}`}`}
+                            </h3>
+                            <span className="github-settings" aria-hidden="true">Contribution settings ▾</span>
+                        </div>
+                        <div className="github-calendar-wrap">
+                            {current?.error ? (
+                                <span role="alert">Could not load GitHub activity.</span>
+                            ) : current?.data ? (
+                                current.data.length > 0 ? (
+                                    <ActivityCalendar
+                                        data={current.data}
+                                        colorScheme="dark"
+                                        theme={GH_THEME}
+                                        showTotalCount={false}
+                                        showColorLegend={false}
+                                        blockSize={14}
+                                        blockMargin={GH_MARGIN}
+                                        blockRadius={2}
+                                        fontSize={12}
+                                        showWeekdayLabels
+                                        style={{ color: "#8b949e" }}
+                                    />
+                                ) : (
+                                    <span>No GitHub activity for this range.</span>
+                                )
+                            ) : (
+                                <span role="status">Loading calendar…</span>
+                            )}
+                        </div>
+                        <div className="github-footer">
+                            <a
+                                className="github-learn"
+                                href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/managing-contribution-settings-on-your-profile/viewing-contributions-on-your-profile"
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                Learn how we count contributions
+                            </a>
+                            <span className="github-legend">
+                                Less
+                                <span className="github-legend-boxes"><i /><i /><i /><i /><i /></span>
+                                More
+                            </span>
                         </div>
                     </div>
-                    <div className="language-panel">
-                        <img src={LANGUAGE_CARD_URL} alt="Most committed languages" loading="lazy" />
+                    <div className="github-years" role="group" aria-label="Select year">
+                        {GH_YEARS.map(year => (
+                            <button
+                                key={year}
+                                type="button"
+                                aria-pressed={selectedYear === year}
+                                className={`github-year-pill${selectedYear === year ? " is-active" : ""}`}
+                                onClick={() => setSelectedYear(year)}
+                            >
+                                {year}
+                            </button>
+                        ))}
                     </div>
                 </div>
             </div>
@@ -167,27 +236,112 @@ function StackNotes() {
 }
 
 function Polaroid() {
-    const [photoIndex, setPhotoIndex] = useState(0)
-    const snapshot = SNAPSHOTS[photoIndex]
+    const [open, setOpen] = useState(false)
+
+    useEffect(() => {
+        if (!open) return
+        const closeOnEscape = event => {
+            if (event.key === "Escape") setOpen(false)
+        }
+        window.addEventListener("keydown", closeOnEscape)
+        return () => window.removeEventListener("keydown", closeOnEscape)
+    }, [open])
 
     return (
-        <Pinned className="board-polaroid" tilt={-2.5} pin="#7e22ce">
-            <div className="polaroid-card">
+        <>
+            <Pinned className="board-polaroid" tilt={-2.5}>
                 <button
                     type="button"
-                    className="photo-frame"
-                    onClick={() => setPhotoIndex(current => (current + 1) % SNAPSHOTS.length)}
-                    title="Click to cycle snapshots"
+                    className="profile-collage"
+                    aria-label="View my two-year journey from enthusiast to developer"
+                    aria-haspopup="dialog"
+                    onClick={() => setOpen(true)}
                 >
-                    <img src={snapshot.src} alt="Meet Sarran" />
-                    <span className="photo-counter">{photoIndex + 1} / {SNAPSHOTS.length}</span>
-                    <span className="photo-next"><FiCamera size={12} /> Next photo</span>
+                    {PROFILE_STICKERS.map((sticker, index) => (
+                        <img
+                            key={sticker}
+                            className={`profile-sticker ps-${index + 1}`}
+                            src={sticker}
+                            alt=""
+                        />
+                    ))}
                 </button>
-                <h3>Meet Sarran</h3>
-                <p className="hand-caption">{snapshot.caption}</p>
-                <a className="polaroid-btn" href="#contact">Contact me</a>
-            </div>
-        </Pinned>
+            </Pinned>
+            {open && (
+                <div className="award-modal journey-modal" role="dialog" aria-modal="true" aria-labelledby="journey-title" onClick={() => setOpen(false)}>
+                    <div className="award-modal-content journey-modal-content" onClick={event => event.stopPropagation()}>
+                        <header className="award-modal-header">
+                            <div>
+                                <span className="award-track-label">A little about me</span>
+                                <h2 id="journey-title">Sarran</h2>
+                                <p className="journey-role">
+                                    Software Engineer <span aria-hidden="true">|</span> Creative Developer
+                                </p>
+                            </div>
+                            <button
+                                type="button"
+                                className="award-modal-close"
+                                aria-label="Close journey timeline"
+                                onClick={() => setOpen(false)}
+                            >
+                                &times;
+                            </button>
+                        </header>
+                        <p className="journey-intro">
+                            I approach problems like an engineer and experiences like an artist. I build software with a focus on logic, architecture and functionality, while my background in animation and visual design brings an added creative perspective to the way I develop products.
+                        </p>
+                        <p className="journey-span">A two-year journey from enthusiast to developer.</p>
+                        <ol className="journey-timeline" aria-label="Two-year developer journey">
+                            <li className="journey-milestone">
+                                <span className="journey-period">01</span>
+                                <div className="journey-stage">
+                                    <h3>Frontend Development</h3>
+                                    <div className="journey-skills">
+                                        <span>JavaScript</span>
+                                        <span>React</span>
+                                        <span>UI development</span>
+                                    </div>
+                                </div>
+                            </li>
+                            <li className="journey-milestone">
+                                <span className="journey-period">02</span>
+                                <div className="journey-stage">
+                                    <h3>3D Web Experiences</h3>
+                                    <div className="journey-skills">
+                                        <span>Three.js</span>
+                                        <span>React Three Fiber</span>
+                                        <span>Blender</span>
+                                    </div>
+                                </div>
+                            </li>
+                            <li className="journey-milestone">
+                                <span className="journey-period">03</span>
+                                <div className="journey-stage">
+                                    <h3>Backend Engineering</h3>
+                                    <div className="journey-skills">
+                                        <span>Java</span>
+                                        <span>Spring Boot</span>
+                                        <span>Node.js</span>
+                                        <span>Databases</span>
+                                    </div>
+                                </div>
+                            </li>
+                            <li className="journey-milestone">
+                                <span className="journey-period">04</span>
+                                <div className="journey-stage">
+                                    <h3>TypeScript &amp; Modern Web</h3>
+                                    <div className="journey-skills">
+                                        <span>TypeScript</span>
+                                        <span>Next.js</span>
+                                        <span>Full-stack development</span>
+                                    </div>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            )}
+        </>
     )
 }
 

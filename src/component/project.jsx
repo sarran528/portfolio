@@ -26,8 +26,9 @@ function buildMedia(project) {
         media.push({ type: "website", src: project.liveLink })
     }
 
-    const shots = project.screenshots?.length ? project.screenshots : [FALLBACK_IMG]
-    shots.forEach(src => media.push({ type: "image", src }))
+    const shots = project.screenshots ?? [];
+
+    shots.forEach(src => media.push({ type: "image", src }));
 
     if (project.screenRecording) {
         media.push({ type: "video", src: project.screenRecording })
