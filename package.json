@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@emailjs/browser": "^5.0.3",
+    "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.72.0",
     "matter-js": "^0.20.0",
